@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltTrack - Sign in</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head><body>
+<div class="login-wrap">
+  <section class="login-hero">
+    <div class="brand" style="padding:0"><span class="bolt"><i data-lucide="zap"></i></span>VoltTrack</div>
+    <h1>One console for every charger on your network.</h1>
+    <p>Monitor stations, run charging sessions, set tariffs centrally and see revenue update live.</p>
+  </section>
+  <section class="login-form">
+    <form id="f">
+      <h2 style="font-size:26px;margin-bottom:6px">Sign in</h2>
+      <p class="hint" style="margin-bottom:18px">Use your operator or administrator account.</p>
+      <label>Username<input name="username" required autofocus autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <p id="err" style="color:#b91c1c;font-weight:600;min-height:20px;margin:0 0 8px"></p>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:12px" id="go">Sign in</button>
+      <div class="creds" style="margin-top:18px"><b>Demo accounts</b><br>Admin: <span class="mono">admin / Admin@123</span><br>Operator: <span class="mono">operator / Operator@123</span></div>
+    </form>
+  </section>
+</div>
+<script>
+lucide.createIcons();
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault();
+  const btn = document.getElementById('go'), err = document.getElementById('err');
+  btn.disabled = true; err.textContent = '';
+  try {
+    const r = await fetch('/api/auth/login', {method:'POST', body:new URLSearchParams(new FormData(e.target)), credentials:'same-origin'});
+    if (r.ok) location.href = '/'; else err.textContent = (await r.json()).message || 'Sign-in failed';
+  } catch (x) { err.textContent = 'Server unreachable'; }
+  btn.disabled = false;
+};
+</script></body></html>
